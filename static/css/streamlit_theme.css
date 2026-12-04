@@ -1,0 +1,132 @@
+/* ============================================================
+   Streamlit Injected Custom CSS
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #0f3460;
+  --accent: #e94560;
+  --accent-green: #00b894;
+  --accent-yellow: #fdcb6e;
+  --accent-blue: #0984e3;
+  --bg: #0a0a1a;
+  --bg-card: #12122a;
+  --border: rgba(255,255,255,0.08);
+  --text: #e8e8f0;
+  --text-muted: #9898b8;
+}
+
+/* Global */
+html, body, [class*="css"] {
+  font-family: 'Inter', sans-serif !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* Main background */
+.stApp { background: var(--bg) !important; }
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+  background: var(--bg-card) !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+[data-testid="stSidebar"] .stMarkdown { color: var(--text) !important; }
+
+/* Metric cards */
+[data-testid="stMetric"] {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+}
+
+[data-testid="stMetricValue"] {
+  color: var(--text) !important;
+  font-weight: 800 !important;
+}
+
+[data-testid="stMetricLabel"] { color: var(--text-muted) !important; }
+
+/* Input fields */
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox select {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.stTextInput input:focus,
+.stNumberInput input:focus {
+  border-color: var(--accent-blue) !important;
+  box-shadow: 0 0 0 3px rgba(9,132,227,0.15) !important;
+}
+
+/* Primary button */
+.stButton > button[kind="primary"],
+.stButton > button {
+  background: linear-gradient(135deg, #e94560, #ff6b35) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  padding: 12px 24px !important;
+  font-family: 'Inter', sans-serif !important;
+  transition: all 0.3s !important;
+  box-shadow: 0 4px 16px rgba(233,69,96,0.3) !important;
+}
+
+.stButton > button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(233,69,96,0.45) !important;
+}
+
+/* Success button */
+.stButton > button[kind="secondary"] {
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4 { color: var(--text) !important; font-family: 'Inter', sans-serif !important; }
+
+/* Dataframe */
+.stDataFrame { border: 1px solid var(--border) !important; border-radius: 12px !important; }
+
+/* Alert / info boxes */
+.stAlert { border-radius: 10px !important; }
+.stSuccess { background: rgba(0,184,148,0.1) !important; border-color: rgba(0,184,148,0.3) !important; }
+.stWarning { background: rgba(253,203,110,0.1) !important; border-color: rgba(253,203,110,0.3) !important; }
+.stError   { background: rgba(233,69,96,0.1) !important;   border-color: rgba(233,69,96,0.3) !important; }
+.stInfo    { background: rgba(9,132,227,0.1) !important;    border-color: rgba(9,132,227,0.3) !important; }
+
+/* Progress */
+.stProgress .st-bo { background: linear-gradient(90deg, #00b894, #0984e3) !important; }
+
+/* Expander */
+.streamlit-expanderHeader {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  color: var(--text) !important;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab"] {
+  color: var(--text-muted) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.stTabs [aria-selected="true"] {
+  color: var(--accent) !important;
+  border-bottom-color: var(--accent) !important;
+}
+
+/* Dividers */
+hr { border-color: var(--border) !important; }

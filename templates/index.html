@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent – Electricity Bill Fraud Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LOADER OVERLAY
+══════════════════════════════════════════ -->
+<div class="loader-overlay" id="loaderOverlay">
+  <div class="spinner"></div>
+  <div>
+    <div class="loader-text">⚡ AI Agent Analyzing Bill Data...</div>
+    <div class="loader-sub">Connecting to IBM WatsonX · Please wait</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav class="navbar">
+  <a href="/" class="navbar-brand">
+    <div class="logo-icon">⚡</div>
+    <div>
+      <div class="brand-text">FraudGuard AI</div>
+      <div class="brand-sub">Electricity Bill Fraud Detection</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#analyzer" class="active">Analyzer</a>
+    <a href="#batch">Batch Analysis</a>
+    <a href="#dashboard">Dashboard</a>
+    <span class="nav-badge">IBM WatsonX</span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span>🤖</span>
+      <span>Powered by IBM WatsonX AI · Granite 13B</span>
+    </div>
+    <h1>AI Agent for Electricity Bill<br/>Fraud Detection</h1>
+    <p>
+      Advanced AI-powered fraud detection system that analyzes electricity consumption
+      patterns, meter readings, and billing anomalies in real-time using IBM WatsonX AI —
+      helping utility companies prevent revenue loss and ensure billing integrity.
+    </p>
+    <div class="hero-actions">
+      <a href="#analyzer" class="btn btn-primary btn-lg">
+        🔍 Start Analysis
+      </a>
+      <button class="btn btn-secondary btn-lg" onclick="loadSampleData()">
+        📋 Load Sample Data
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STATS GRID
+══════════════════════════════════════════ -->
+<div class="stats-grid" id="statsGrid">
+  <div class="stat-card">
+    <div class="stat-icon">📊</div>
+    <div class="stat-value" id="stat-total">—</div>
+    <div class="stat-label">Total Cases Analyzed</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">🚨</div>
+    <div class="stat-value" id="stat-fraud">—</div>
+    <div class="stat-label">Fraud Cases Detected</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">💰</div>
+    <div class="stat-value" id="stat-saved">—</div>
+    <div class="stat-label">Amount Saved (Lakhs ₹)</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">🎯</div>
+    <div class="stat-value" id="stat-accuracy">—</div>
+    <div class="stat-label">Detection Accuracy %</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">⏳</div>
+    <div class="stat-value" id="stat-pending">—</div>
+    <div class="stat-label">Pending Investigations</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">📅</div>
+    <div class="stat-value" id="stat-monthly">—</div>
+    <div class="stat-label">Cases This Month</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TABS
+══════════════════════════════════════════ -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('analyzer')">🔍 Single Bill Analyzer</button>
+  <button class="tab-btn" onclick="switchTab('batch')">📦 Batch Analysis</button>
+  <button class="tab-btn" onclick="switchTab('dashboard')">📊 Dashboard</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: ANALYZER
+══════════════════════════════════════════ -->
+<div class="tab-content active" id="tab-analyzer">
+  <div class="section" id="analyzer">
+    <div class="section-header">
+      <h2 class="section-title">Single Bill Fraud Analysis</h2>
+      <button class="btn btn-secondary" onclick="clearForm()">🗑️ Clear</button>
+    </div>
+
+    <div class="alert alert-info">
+      🤖 This form connects to IBM WatsonX AI (Granite 13B) for intelligent fraud analysis.
+      Fill in the customer's billing details and click <strong>Analyze with AI</strong>.
+    </div>
+
+    <div class="form-card">
+      <form id="analyzeForm" onsubmit="analyzeForm(event)">
+
+        <!-- Customer Info -->
+        <h3 style="font-size:14px; color:var(--text-secondary); margin-bottom:16px; text-transform:uppercase; letter-spacing:.8px;">
+          👤 Customer Information
+        </h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Customer ID *</label>
+            <input type="text" id="customer_id" placeholder="e.g. CUST-1001" required />
+          </div>
+          <div class="form-group">
+            <label>Account Number</label>
+            <input type="text" id="account_number" placeholder="e.g. ACC-845321" />
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="location" placeholder="e.g. Chennai" />
+          </div>
+          <div class="form-group">
+            <label>Consumer Type</label>
+            <select id="consumer_type">
+              <option value="Residential">Residential</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Industrial">Industrial</option>
+              <option value="Agricultural">Agricultural</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Billing Data -->
+        <h3 style="font-size:14px; color:var(--text-secondary); margin:24px 0 16px; text-transform:uppercase; letter-spacing:.8px;">
+          💡 Billing &amp; Consumption Data
+        </h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Current Month Units (kWh) *</label>
+            <input type="number" id="current_units" placeholder="e.g. 450" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>Previous Month Units (kWh) *</label>
+            <input type="number" id="previous_units" placeholder="e.g. 310" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>Avg Monthly Units – 12 months (kWh)</label>
+            <input type="number" id="avg_units" placeholder="e.g. 320" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Current Bill Amount (₹)</label>
+            <input type="number" id="current_bill" placeholder="e.g. 3600" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Previous Bill Amount (₹)</label>
+            <input type="number" id="previous_bill" placeholder="e.g. 2480" min="0" />
+          </div>
+        </div>
+
+        <!-- Meter Info -->
+        <h3 style="font-size:14px; color:var(--text-secondary); margin:24px 0 16px; text-transform:uppercase; letter-spacing:.8px;">
+          🔧 Meter Information
+        </h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Meter Serial Number</label>
+            <input type="text" id="meter_serial" placeholder="e.g. MTR-57283" />
+          </div>
+          <div class="form-group">
+            <label>Reading Date</label>
+            <input type="date" id="reading_date" />
+          </div>
+          <div class="form-group">
+            <label>Power Factor (0.0 – 1.0)</label>
+            <input type="number" id="power_factor" placeholder="e.g. 0.95" min="0" max="1" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Meter Status</label>
+            <select id="meter_status">
+              <option value="Normal">Normal</option>
+              <option value="Suspected Tamper">Suspected Tamper</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Faulty">Faulty</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Last Inspection Date</label>
+            <input type="date" id="last_inspection" />
+          </div>
+        </div>
+
+        <!-- Usage Patterns -->
+        <h3 style="font-size:14px; color:var(--text-secondary); margin:24px 0 16px; text-transform:uppercase; letter-spacing:.8px;">
+          📈 Usage Patterns
+        </h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Peak Hour Usage (%)</label>
+            <input type="number" id="peak_usage" placeholder="e.g. 65" min="0" max="100" />
+          </div>
+          <div class="form-group">
+            <label>Off-Peak Hour Usage (%)</label>
+            <input type="number" id="off_peak_usage" placeholder="e.g. 35" min="0" max="100" />
+          </div>
+          <div class="form-group">
+            <label>Consecutive Zero-Reading Months</label>
+            <input type="number" id="zero_reading_months" placeholder="e.g. 0" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Billing Disputes Filed</label>
+            <input type="number" id="disputes" placeholder="e.g. 1" min="0" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-lg">
+            🤖 Analyze with WatsonX AI
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="loadSampleData()">
+            📋 Auto-Fill Sample Data
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-header" id="resultHeader"></div>
+      <div class="result-body" id="resultBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: BATCH
+══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-batch">
+  <div class="section" id="batch">
+    <div class="section-header">
+      <h2 class="section-title">Batch Bill Analysis</h2>
+      <button class="btn btn-primary" onclick="runBatchAnalysis()">
+        🚀 Run Batch Analysis
+      </button>
+    </div>
+
+    <div class="alert alert-warning">
+      ⚡ Batch mode analyzes multiple bills simultaneously. Click <strong>Run Batch Analysis</strong>
+      to load 5 sample records and analyze them all at once.
+    </div>
+
+    <div class="data-table-wrapper" id="batchResultWrapper" style="display:none;">
+      <table id="batchTable">
+        <thead>
+          <tr>
+            <th>Customer ID</th>
+            <th>Type</th>
+            <th>Current kWh</th>
+            <th>Risk Score</th>
+            <th>Risk Level</th>
+            <th>Fraud Detected</th>
+            <th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody id="batchTableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="batchSummary" style="display:none;" class="mt-24">
+      <div class="stats-grid" style="padding:0; margin-top:16px;">
+        <div class="stat-card">
+          <div class="stat-icon">📦</div>
+          <div class="stat-value" id="bs-total">—</div>
+          <div class="stat-label">Total Analyzed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🚨</div>
+          <div class="stat-value" id="bs-fraud">—</div>
+          <div class="stat-label">Fraud Detected</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔴</div>
+          <div class="stat-value" id="bs-high">—</div>
+          <div class="stat-label">High Risk</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📉</div>
+          <div class="stat-value" id="bs-avg">—</div>
+          <div class="stat-label">Avg Risk Score</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: DASHBOARD
+══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-dashboard">
+  <div class="section" id="dashboard">
+    <div class="section-header">
+      <h2 class="section-title">Fraud Analytics Dashboard</h2>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:20px;">
+
+      <!-- Fraud Type Distribution -->
+      <div class="form-card" style="padding:24px;">
+        <h3 style="font-size:14px; font-weight:700; margin-bottom:16px; color:var(--text-secondary);">
+          🔍 FRAUD TYPE DISTRIBUTION
+        </h3>
+        <div id="fraudTypeChart"></div>
+      </div>
+
+      <!-- Risk Level Breakdown -->
+      <div class="form-card" style="padding:24px;">
+        <h3 style="font-size:14px; font-weight:700; margin-bottom:16px; color:var(--text-secondary);">
+          📊 RISK LEVEL BREAKDOWN
+        </h3>
+        <div id="riskChart"></div>
+      </div>
+
+      <!-- How it Works -->
+      <div class="form-card" style="padding:24px; grid-column: 1 / -1;">
+        <h3 style="font-size:14px; font-weight:700; margin-bottom:16px; color:var(--text-secondary);">
+          🤖 HOW THE AI AGENT WORKS
+        </h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px;">
+          <div style="text-align:center; padding:16px; background:rgba(255,255,255,0.03); border-radius:12px; border:1px solid var(--border);">
+            <div style="font-size:32px; margin-bottom:8px;">📥</div>
+            <div style="font-weight:700; margin-bottom:6px; font-size:14px;">1. Data Ingestion</div>
+            <div style="font-size:12px; color:var(--text-secondary);">Customer billing data, meter readings and usage patterns are collected.</div>
+          </div>
+          <div style="text-align:center; padding:16px; background:rgba(255,255,255,0.03); border-radius:12px; border:1px solid var(--border);">
+            <div style="font-size:32px; margin-bottom:8px;">🧠</div>
+            <div style="font-weight:700; margin-bottom:6px; font-size:14px;">2. WatsonX Analysis</div>
+            <div style="font-size:12px; color:var(--text-secondary);">IBM WatsonX Granite 13B LLM analyzes patterns for anomalies and fraud signals.</div>
+          </div>
+          <div style="text-align:center; padding:16px; background:rgba(255,255,255,0.03); border-radius:12px; border:1px solid var(--border);">
+            <div style="font-size:32px; margin-bottom:8px;">🎯</div>
+            <div style="font-weight:700; margin-bottom:6px; font-size:14px;">3. Risk Scoring</div>
+            <div style="font-size:12px; color:var(--text-secondary);">A 0–100 fraud risk score is generated with confidence level and fraud type classification.</div>
+          </div>
+          <div style="text-align:center; padding:16px; background:rgba(255,255,255,0.03); border-radius:12px; border:1px solid var(--border);">
+            <div style="font-size:32px; margin-bottom:8px;">📋</div>
+            <div style="font-weight:700; margin-bottom:6px; font-size:14px;">4. Action Plan</div>
+            <div style="font-size:12px; color:var(--text-secondary);">Actionable recommendations are provided to field agents and billing teams.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <p>
+    ⚡ <strong>FraudGuard AI</strong> — Electricity Bill Fraud Detection System &nbsp;|&nbsp;
+    Powered by <strong>IBM WatsonX AI</strong> (Granite 13B) &nbsp;|&nbsp;
+    Model: <code>data-center:https://us-south.ml.cloud.ibm.com</code>
+  </p>
+  <p style="margin-top:6px; font-size:11px;">
+    Project ID: 03e40926-03f2-4fa1-9c79-08669e21a689 &nbsp;·&nbsp;
+    Flask Backend on Port 5000 &nbsp;·&nbsp;
+    Streamlit UI on Port 8501
+  </p>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>
